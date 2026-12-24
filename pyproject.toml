@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffcsg"
+version = "0.1.0"
+description = "Differentiable CSG in NumPy with analytical Jacobians, a multi-view renderer and an inverse CAD to B-Rep compiler."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Davin Kaufmann" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "build123d>=0.15",
+    "trimesh>=4.4",
+    "rtree>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+bench = ["matplotlib>=3.8"]
+
+[project.urls]
+Repository = "https://github.com/Davinmk1/diffcsg"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# BLAS thread limits must be set before NumPy is imported.
+"benchmarks/run_benchmarks.py" = ["E402"]
